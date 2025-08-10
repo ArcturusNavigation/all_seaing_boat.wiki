@@ -1,6 +1,6 @@
-Welcome to the all_seaing_boat wiki! Visit the installation page to get started.
+Welcome to the all_seaing_boat wiki! Check out the getting started page to start the onboarding lab.
 
-## [[Installation]]
+## [[Getting Started]]
 
 ## Labs
 
