@@ -63,7 +63,7 @@ Now that we have built the ROS 2 workspace, how do we run the ROS 2 code?
 
 ### 3 Sourcing setup.bash
 
-After `colcon build` is ran, you ALWAYS need to run the command:
+After running `colcon build`, you ALWAYS need to run the command:
 ```
 source install/setup.bash
 ```
