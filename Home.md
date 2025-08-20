@@ -7,7 +7,7 @@ Welcome to the all_seaing_boat wiki! Check out the getting started page to start
 ### Lab 0: Follow the Path (camera-only)
 - [Running the simulation environment](Running-the-Simulation)
 - [Moving the boat](Moving-the-Boat): Ros2 Command Line Interface (CLI) tools
-- Going through buoys: Nodes and tasks
+- [Navigating the Buoys](Navigating-the-Buoys): Nodes and tasks
 - Putting it together
 
 ### Lab 1: Follow the Path (navigation stack)
