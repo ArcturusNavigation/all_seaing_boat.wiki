@@ -1,0 +1,82 @@
+Reference pages: [Writing a simple publisher and subscriber](https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Writing-A-Simple-Py-Publisher-And-Subscriber.html)
+
+## Writing a waypoint following node
+
+Now we want to move the boat around autonomously! The simplest form of autonomous boat movement is a waypoint following, where we tell the boat a desired position (waypoint) and the boat will automatically move to the position. 
+In a robust navigation system, we would want to create [an action server](https://docs.ros.org/en/humble/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Actions/Understanding-ROS2-Actions.html) that handles the entire long-running process of waypoint following (starting the ship, moving towards the goal, reaching the goal). 
+
+For the purposes of this tutorial, we will instead create a waypoint following node that uses publishers and subscribers. The node will subscribe to the topics `goal_pose` and `boat_pose`, and publish the corresponding `cmd_vel` messages to drive the boat toward the goal.
+
+### 1 Creating the publisher node 
+
+The node we want to create has a couple of different functionalities, so we will implement the ability to drive the boat first. Specifically, we will have the waypoint following node publish a constant stream of cmd_vel messages that tells the boat to move forward.
+
+To make editing files easier, open the `home/arcturus` folder in VS Code. From VS Code, in the `dev_ws/src/all_seaing_boat/all_seaing_lab/all_seaing_lab` directory, create a new file named `waypoint_follower.py`. In the file, copy and paste the following code:
+```python
+import rclpy
+from rclpy.node import Node
+
+from geometry_msgs.msg import Twist
+
+class WaypointFollower(Node):
+    def __init__(self):
+        super().__init__('waypoint_follower')
+        self.cmd_vel_publisher = self.create_publisher(Twist, '/cmd_vel', 10)
+        timer_period = 0.5  # seconds
+        self.timer = self.create_timer(timer_period, self.timer_callback)
+        self.i = 0
+
+    def timer_callback(self):
+        target_vel = Twist()
+        target_vel.linear.x = 1.0
+        self.cmd_vel_publisher.publish(target_vel)
+        self.get_logger().info(f"Publishing: {target_vel}")
+        self.i += 1
+
+
+def main(args=None):
+    rclpy.init(args=args)
+    waypoint_follower = WaypointFollower()
+    rclpy.spin(waypoint_follower)
+    waypoint_follower.destroy_node()
+    rclpy.shutdown()
+
+
+if __name__ == '__main__':
+    main()
+```
+Refer to the ROS tutorial page [here](https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Writing-A-Simple-Py-Publisher-And-Subscriber.html#write-the-publisher-node) for a line-by-line breakdown of our publisher code. Before running this publisher node, we need to ensure package dependencies and entry points are correctly configured. In the directory above the current one (`dev_ws/src/all_seaing_boat/all_seaing_lab`), open `package.xml` and confirm the dependencies are listed in package.xml:
+```
+<exec_depend>rclpy</exec_depend>
+<exec_depend>geometry_msgs</exec_depend>
+```
+These lines tell ROS 2 that the nodes in this package requires the libraries `rclpy` and `geometry_msgs`, which our publisher node imports from. 
+
+In the same directory, open `setup.py`. In the `console_scripts` array, add the entry point to the waypoint follower node:
+```
+'console_scripts': [
+    'sim_engine = all_seaing_lab.sim_engine:main',
+    'teleop_controller = all_seaing_lab.teleop_controller:main',
+    'waypoint_follower = all_seaing_lab.waypoint_follower:main'
+],
+```
+
+We're now ready to build the workspace and run the node. Inside the docker terminal, run the commands to build the workspace:
+```
+cd ~/arcturus/dev_ws
+colcon build --symlink-install
+```
+In NoVNC, you can now run the publisher node with
+```
+cd ~/arcturus/dev_ws
+source install/setup.bash
+ros2 run all_seaing_lab waypoint_follower
+```
+
+### 2 Completing waypoint following
+
+
+
+
+
+
