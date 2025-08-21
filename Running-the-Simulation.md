@@ -37,7 +37,7 @@ We are now in the docker container! Your folder directory should look something 
 We need to build our source code before being able to run the lab. ROS 2 provides us with [colcon](https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Creating-A-Workspace/Creating-A-Workspace.html#build-the-workspace-with-colcon), a command-line tool to build, test, and use ROS 2 packages. Let's build the workspace using colcon:
 
 ```
-cd arcturus/dev_ws
+cd ~/arcturus/dev_ws
 colcon build --symlink-install
 ```
 
@@ -78,7 +78,7 @@ Go to the link `http://localhost:6080/vnc.html?resize=remote` and press the conn
 Open up a new terminal by right clicking the background and selecting Terminal. Since we are opening a new terminal, we need to first source the workspace:
 
 ```
-cd arcturus/dev_ws
+cd ~/arcturus/dev_ws
 source install/setup.bash
 ```
 
