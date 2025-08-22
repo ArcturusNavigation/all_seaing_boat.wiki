@@ -24,14 +24,12 @@ class WaypointFollower(Node):
         self.cmd_vel_publisher = self.create_publisher(Twist, '/cmd_vel', 10)
         timer_period = 0.5  # seconds
         self.timer = self.create_timer(timer_period, self.timer_callback)
-        self.i = 0
 
     def timer_callback(self):
         target_vel = Twist()
         target_vel.linear.x = 1.0
         self.cmd_vel_publisher.publish(target_vel)
         self.get_logger().info(f"Publishing: {target_vel}")
-        self.i += 1
 
 
 def main(args=None):
@@ -73,7 +71,44 @@ source install/setup.bash
 ros2 run all_seaing_lab waypoint_follower
 ```
 
-### 2 Completing waypoint following
+### 2 Subscribing to topics
+
+Currently, the waypoint following node only tells the boat to constantly go forward. We want the waypoint following node to also also account for the goal pose and the boat's current position in its autonomous navigation. To achieve this, the node will subscribe to the `boat_pose` and `goal_pose` topics and maintains internal states accordingly.
+
+Below the line `self.cmd_vel_publisher = self.create_publisher(Twist, '/cmd_vel', 10)`, add these lines to subscribe to the boat and goal pose topics:
+
+```python
+self.goal_subscription = self.create_subscription(
+    PoseStamped,
+    'goal_pose',
+    self.goal_callback,
+    10
+)
+self.boat_subscription = self.create_subscription(
+    PoseStamped,
+    'boat_pose',
+    self.boat_callback,
+    10
+)
+
+self.goal_pose = Pose()
+self.boat_pose = Pose()
+```
+
+We need to update the internal goal and boat poses with callback functions. Add these functions to the node:
+
+```
+def goal_callback(self, msg):
+    self.goal_pose = msg.pose
+
+def boat_callback(self, msg):
+    self.boat_pose = msg.pose
+```
+
+### 3 Waypoint following 
+
+We have everything we need to implement the waypoint following logic!
+
 
 
 
