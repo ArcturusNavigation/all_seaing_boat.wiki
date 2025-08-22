@@ -2,6 +2,8 @@ Now that you learned how to use the YOLO detections and a PID controller to pass
 
 ## Local Map
 
+<p align="center"><img style="margin:auto" width="50%" src="media/local_map.png" /></p>
+
 Cameras only give us information about the direction in which a buoy is detected, and maybe the bounding box area can help us estimate the size of it assuming all buoys have the same size. However, we have a source of depth information: the LiDAR. Since we have the bounding boxes that are published by `yolov8_node`, and the filtered point cloud from `point_cloud_filter`, we can use both to get obstacle detetions in 3D space, in the `base_link` (the robot's) frame.
 
 That is being done by `bbox_project_pcloud`, which subscribes to the image topic of the camera (in simulation it's `/wamv/sensors/cameras/front_left_camera_sensor/image_raw`), the `bounding_boxes` topic with the YOLO detections, the LiDAR filtered point cloud `point_cloud/filtered`, and the camera info topic (in sim: `/wamv/sensors/cameras/front_left_camera_sensor/camera_info`), which provides the camera parameters needed to project points from camera optical frame (3D) to the image plane (2D).
