@@ -1,4 +1,4 @@
-Reference pages: [Writing a simple publisher and subscriber](https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Writing-A-Simple-Py-Publisher-And-Subscriber.html)
+Reference pages: [Writing a simple publisher and subscriber](https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Writing-A-Simple-Py-Publisher-And-Subscriber.html), [Parameters](https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Using-Parameters-In-A-Class-Python.html)
 
 ## Writing a waypoint following node
 
@@ -97,17 +97,123 @@ self.boat_pose = Pose()
 
 We need to update the internal goal and boat poses with callback functions. Add these functions to the node:
 
-```
-def goal_callback(self, msg):
-    self.goal_pose = msg.pose
-
+```python
 def boat_callback(self, msg):
     self.boat_pose = msg.pose
+
+def goal_callback(self, msg):
+    self.goal_pose = msg.pose
 ```
 
-### 3 Waypoint following 
+### 3 PID Waypoint Following
+ 
+We have everything we need to implement the waypoint following logic! To convert the action of "follow the waypoint" into actual vehicle velocities, we will be using a [PID control system](https://www.ni.com/en/shop/labview/pid-theory-explained.html). The PID controller computes the difference between the goal and current positions, then outputs command velocities to steer the boat toward the goal. At the top of `waypoint_follower.py`, add these two lines to import the necessary libraries to implement our PID controller:
 
-We have everything we need to implement the waypoint following logic!
+```python
+from all_seaing_lab.pid_controller import PIDController, CircularPID
+from tf_transformations import euler_from_quaternion
+import math
+```
+
+A PID controller has three adjustable values(proportional, integral, and derivative) that define its behavior. These values determine how the control loop responds to errors, influencing how quickly it reacts, how much it corrects, and how smoothly it converges to the goal. ROS 2 provides us with parameters, a way to manage these values and adjust them at runtime.
+
+Above the publisher and subscriber definitions, create the PID controller parameters and objects in `waypoint_follower.py`:
+
+```python
+Kpid_x = (
+    self.declare_parameter("Kpid_x", [1.0, 0.0, 0.0])
+    .get_parameter_value()
+    .double_array_value
+)
+Kpid_y = (
+    self.declare_parameter("Kpid_y", [1.0, 0.0, 0.0])
+    .get_parameter_value()
+    .double_array_value
+)
+Kpid_theta = (
+    self.declare_parameter("Kpid_theta", [1.0, 0.0, 0.0])
+    .get_parameter_value()
+    .double_array_value
+)
+self.x_pid = PIDController(*Kpid_x)
+self.y_pid = PIDController(*Kpid_y)
+self.theta_pid = CircularPID(*Kpid_theta)
+self.prev_update_time = self.get_clock().now()
+```
+
+When the node receives the goal pose, it should update the target setpoint in the PID controllers as well. Modify the member function goal_callback to be the following:
+
+```python
+def set_pid_setpoints(self, x, y, theta):
+    self.x_pid.set_setpoint(x)
+    self.y_pid.set_setpoint(y)
+    self.theta_pid.set_setpoint(theta)
+
+def goal_callback(self, msg):
+    self.goal_pose = msg.pose
+    goal_pos = self.goal_pose.position
+    self.set_pid_setpoints(
+        goal_pos.x, 
+        goal_pos.y, 
+        math.atan2(goal_pos.y - self.boat_pose.position.y, goal_pos.x - self.boat_pose.position.x)
+    )
+```
+
+We can now implement the PID control loop. Replace the `timer_callback` method with these methods:
+
+```python
+def update_pid(self, x, y, heading):
+    dt = (self.get_clock().now() - self.prev_update_time).nanoseconds / 1e9
+    self.x_pid.update(x, dt)
+    self.y_pid.update(y, dt)
+    self.theta_pid.update(heading, dt)
+    self.prev_update_time = self.get_clock().now()
+
+def timer_callback(self):
+    # Feed the new boat position to the PID controllers and calculate the new velocities
+    nav_x = self.boat_pose.position.x
+    nav_y = self.boat_pose.position.y
+    heading = euler_from_quaternion([
+        self.boat_pose.orientation.x,
+        self.boat_pose.orientation.y,
+        self.boat_pose.orientation.z,
+        self.boat_pose.orientation.w,
+    ])
+    self.update_pid(nav_x, nav_y, heading)
+    x_output = self.x_pid.get_effort()
+    y_output = self.y_pid.get_effort()
+    theta_output = self.theta_pid.get_effort()
+    x_vel = x_output * math.cos(heading) + y_output * math.sin(heading)
+    y_vel = y_output * math.cos(heading) - x_output * math.sin(heading)
+
+    target_vel = Twist()
+    target_vel.linear.x = x_vel
+    target_vel.linear.y = y_vel
+    target_vel.angular.z = theta_output
+    self.cmd_vel_publisher.publish(target_vel)
+    self.get_logger().info(f"Publishing: {target_vel}")
+```
+
+We now have a waypoint following node! To test out the waypoint following node: build the workspace, then head over to NoVNC and launch the simulation:
+
+```bash
+ros2 launch all_seaing_lab sim.launch.py
+```
+
+In another terminal, launch the waypoint following node:
+```bash
+ros2 run all_seaing_lab waypoint_follower
+```
+
+Pressing enter in the keyboard controller will enable autonomy mode and disable teleop commands. Use the "2D Goal Pose" button (located in the RViz ribbon) to set waypoints that your boat will follow!
+
+As you can see in the simulation, the waypoint following behavior is inconsistent. This is because the PID controllers haven’t been tuned yet. You can adjust their parameters using this ROS 2 CLI command:
+
+```bash
+ros2 param set <node_name> <parameter_name> <value>
+```
+
+
 
 
 
