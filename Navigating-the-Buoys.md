@@ -171,6 +171,9 @@ We can now implement the PID control loop. Replace the `timer_callback` method w
 ```python
 def update_pid(self, x, y, heading):
     dt = (self.get_clock().now() - self.prev_update_time).nanoseconds / 1e9
+    self.theta_pid.set_setpoint(
+        math.atan2(self.goal_pose.position.y - self.boat_pose.position.y, 
+                   self.goal_pose.position.x - self.boat_pose.position.x))
     self.x_pid.update(x, dt)
     self.y_pid.update(y, dt)
     self.theta_pid.update(heading, dt)
@@ -283,6 +286,9 @@ class WaypointFollower(Node):
 
     def update_pid(self, x, y, heading):
         dt = (self.get_clock().now() - self.prev_update_time).nanoseconds / 1e9
+        self.theta_pid.set_setpoint(
+            math.atan2(self.goal_pose.position.y - self.boat_pose.position.y, 
+                       self.goal_pose.position.x - self.boat_pose.position.x))
         self.x_pid.update(x, dt)
         self.y_pid.update(y, dt)
         self.theta_pid.update(heading, dt)
