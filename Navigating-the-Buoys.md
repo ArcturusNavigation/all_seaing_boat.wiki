@@ -16,7 +16,7 @@ To make editing files easier, open the `home/arcturus` folder in VS Code. From V
 import rclpy
 from rclpy.node import Node
 
-from geometry_msgs.msg import Twist
+from geometry_msgs.msg import Twist, PoseStamped, Pose
 
 class WaypointFollower(Node):
     def __init__(self):
@@ -188,7 +188,7 @@ def timer_callback(self):
         self.boat_pose.orientation.y,
         self.boat_pose.orientation.z,
         self.boat_pose.orientation.w,
-    ])
+    ])[2]
     self.update_pid(nav_x, nav_y, heading)
     x_output = self.x_pid.get_effort()
     y_output = self.y_pid.get_effort()
