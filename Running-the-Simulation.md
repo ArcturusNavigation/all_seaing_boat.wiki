@@ -1,7 +1,5 @@
 If you haven't already, visit the [[Getting Started]] page to set up your workspace first.
 
-Reference turtlesim material: [Configuring environment](https://docs.ros.org/en/humble/Tutorials/Beginner-CLI-Tools/Configuring-ROS2-Environment.html), [Using ros2](https://docs.ros.org/en/humble/Tutorials/Beginner-CLI-Tools/Introducing-Turtlesim/Introducing-Turtlesim.html)
-
 ## Tasks
 
 ### 1 Starting up docker
@@ -86,3 +84,8 @@ Now we can run the simulation using the command:
 ```
 ros2 launch all_seaing_lab sim.launch.py
 ```
+
+
+***
+Reference material: [Configuring environment](https://docs.ros.org/en/humble/Tutorials/Beginner-CLI-Tools/Configuring-ROS2-Environment.html), [Using ros2](https://docs.ros.org/en/humble/Tutorials/Beginner-CLI-Tools/Introducing-Turtlesim/Introducing-Turtlesim.html)
+
