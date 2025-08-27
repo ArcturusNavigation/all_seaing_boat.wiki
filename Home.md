@@ -7,7 +7,7 @@ Welcome to the all_seaing_boat wiki! Check out the getting started page to start
 ### Lab 0: Follow the Path 
 - [Running the simulation environment](Running-the-Simulation)
 - [Moving the boat](Moving-the-Boat)
-- [Waypoing Following(Waypoint-Following) 
+- [Waypoint Following](Waypoint-Following) 
 - [Navigating the Buoys](Navigating-the-Buoys)
 
 ### Lab 1: Follow the Path (navigation stack)
