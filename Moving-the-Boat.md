@@ -68,11 +68,3 @@ In NoVNC(http://localhost:6080/vnc.html?resize=remote), right click the backgrou
 Select the Add button in the bottom left corner > By topic > Pose (under boat_pose) > OK
 
 You should be seeing the boat (represented by a red arrow) spinning around in a circle, moving at our target velocity!
-
-
-
-
-### TODO: LATER CONTENT
-* `ros2` -- ROS 2's command line tool.
-* `launch` -- command to run a launch file, in this case `sim.launch.py`
-* `all_seaing_lab` -- package name
