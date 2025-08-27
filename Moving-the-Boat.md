@@ -1,6 +1,3 @@
-
-Reference pages: [ROS 2 CLI tools](https://docs.ros.org/en/humble/Tutorials/Beginner-CLI-Tools.html#)
-
 Recall in the previous page we ran the simulation with the command:
 
 ```
@@ -68,3 +65,8 @@ In NoVNC(http://localhost:6080/vnc.html?resize=remote), right click the backgrou
 Select the Add button in the bottom left corner > By topic > Pose (under boat_pose) > OK
 
 You should be seeing the boat (represented by a red arrow) spinning around in a circle, moving at our target velocity!
+
+
+***
+
+Reference pages: [ROS 2 CLI tools](https://docs.ros.org/en/humble/Tutorials/Beginner-CLI-Tools.html#)
