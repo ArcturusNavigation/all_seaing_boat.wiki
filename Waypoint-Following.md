@@ -1,11 +1,11 @@
-Reference pages: [Writing a simple publisher and subscriber](https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Writing-A-Simple-Py-Publisher-And-Subscriber.html), [Parameters](https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Using-Parameters-In-A-Class-Python.html)
-
-## Writing a waypoint following node
+## Background
 
 Now we want to move the boat around autonomously! The simplest form of autonomous boat movement is a waypoint following, where we tell the boat a desired position (waypoint) and the boat will automatically move to the position. 
 In a robust navigation system, we would want to create [an action server](https://docs.ros.org/en/humble/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Actions/Understanding-ROS2-Actions.html) that handles the entire long-running process of waypoint following (starting the ship, moving towards the goal, reaching the goal). 
 
 For the purposes of this tutorial, we will instead create a waypoint following node that uses publishers and subscribers. The node will subscribe to the topics `goal_pose` and `boat_pose`, and publish the corresponding `cmd_vel` messages to drive the boat toward the goal.
+
+## Tasks
 
 ### 1 Creating the publisher node 
 
@@ -352,7 +352,9 @@ ros2 param set <node_name> <parameter_name> <value>
 ```
 
 
+***
 
+Reference pages: [Writing a simple publisher and subscriber](https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Writing-A-Simple-Py-Publisher-And-Subscriber.html), [Parameters](https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Using-Parameters-In-A-Class-Python.html)
 
 
 
