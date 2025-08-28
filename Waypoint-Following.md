@@ -351,6 +351,48 @@ As you can see in the simulation, the waypoint following behavior is inconsisten
 ros2 param set <node_name> <parameter_name> <value>
 ```
 
+### 4 Adding waypoint following to launch file
+
+We can simplify the process of running our waypoint follower by including it as a node we want to open when launching the simulation. In the launch file (`sim.launch.py`), underneath the assignment of the teleop_controller_node variable, add the waypoint follower node:
+
+```python
+teleop_controller_node = Node(
+    package="all_seaing_lab",
+    executable="teleop_controller"
+)
+
+waypoint_follower_node = Node(
+    package="all_seaing_lab",
+    executable="waypoint_follower"
+)
+```
+
+Underneath the node assignment code, in the `LaunchDescription`, add our new node (this tells ROS 2 to launch our waypoint follower node when we launch the simulation):
+
+```python
+[
+    DeclareLaunchArgument(
+        "launch_rviz", default_value="true", choices=["true", "false"]
+    ),
+    DeclareLaunchArgument(
+        "course", default_value="none", description='file name of the course to be used in sim (.yaml)'
+    ),
+    rviz_node,
+    sim_node, 
+    teleop_controller_node,
+    waypoint_follower_node,    <-- add this line of code
+    keyboard_ld,
+    buoy_course
+]
+```
+
+Now, when we launch the simulation with 
+
+```bash
+ros2 launch all_seaing_lab sim.launch.py
+```
+
+the waypoint following node will automatically launch as well.
 
 ***
 
