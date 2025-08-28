@@ -31,6 +31,16 @@ cd home/arcturus/dev_ws/src/all_seaing_boat
 git checkout main
 ``` 
 
+For this onboarding lab, each user should create a branch for individual work.
+
+```
+cd home/arcturus/dev_ws/src/all_seaing_boat
+git checkout -b <USERNAME>/onboarding_lab
+```
+
+Changes to the workspace should be committed frequently using `git add`, `git commit`, and `git push`. Learn more about git commands [here](https://web.mit.edu/6.102/www/sp25/tools/git-1-version-control/#version_control_with_git). 
+
+
 ## Starting up
 
 Once the image is pulled you can start it by running the following in your `onboarding_lab_docker` directory:
