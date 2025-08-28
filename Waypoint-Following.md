@@ -353,7 +353,7 @@ ros2 param set <node_name> <parameter_name> <value>
 
 ### 4 Adding waypoint following to launch file
 
-We can simplify the process of running our waypoint follower by including it as a node we want to open when launching the simulation. In the launch file (`sim.launch.py`), underneath the assignment of the teleop_controller_node variable, add the waypoint follower node:
+We can make running the waypoint follower easier by adding it as a node that starts automatically when we launch the simulation. In the launch file (`sim.launch.py`), underneath the assignment of the teleop_controller_node variable, add the waypoint follower node:
 
 ```python
 teleop_controller_node = Node(
