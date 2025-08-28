@@ -34,4 +34,4 @@ After you have coded the new ROS 2 node, add the new task node to the simulation
 https://github.com/user-attachments/assets/358b45c3-cfc6-487f-a946-8a7466dd981f
 
 
-For reference, there is a completed version of this lab in the branch `/popkarsd/completed_path` of this github repository.
+For reference, there is a completed version of this lab in the branch `/lab0_solution` of this github repository.
