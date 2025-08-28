@@ -30,6 +30,8 @@ Now its your turn! Create a new ROS 2 node that can navigate the course autonomo
 
 After you have coded the new ROS 2 node, add the new task node to the simulation launch file and run the simulation. The completed task should look something like this:
 
-[  Insert video of completed follow the path ]
 
-For reference, there is a completed version of this lab in the github branch /popkarsd/completed_path
+https://github.com/user-attachments/assets/358b45c3-cfc6-487f-a946-8a7466dd981f
+
+
+For reference, there is a completed version of this lab in the branch `/popkarsd/completed_path` of this github repository.
