@@ -28,7 +28,7 @@ Now its your turn! Create a new ROS 2 node that can navigate the course autonomo
   </ul>
 </details>
 
-After you have coded the new ROS 2 node, run both the task node and the simulation launch file in NoVNC in separate terminals. The completed task should look something like this:
+After you have coded the new ROS 2 node, add the new task node to the simulation launch file and run the simulation. The completed task should look something like this:
 
 [  Insert video of completed follow the path ]
 
