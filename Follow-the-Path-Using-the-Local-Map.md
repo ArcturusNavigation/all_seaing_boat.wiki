@@ -23,12 +23,16 @@ That is being done by `bbox_project_pcloud`, which subscribes to the image topic
   * `bbox_min`/`bbox_max`: the points with the minimum/maximum x,y, and z (individually), of the object's point cloud, in the local frame
   * `global_bbox_min`/`global_bbox_max`: the points with the minimum/maximum x,y, and z (individually), of the object's point cloud, in the global frame
 
+## Action Servers
+
+TODO
+
 ## Going through a pair of buoys using the local map
 
 So, the goal of this task is the same as part 1 of the lab, but you are going to use the local map ([`ObstacleMap`](https://github.com/ArcturusNavigation/all_seaing_vehicle/blob/main/all_seaing_interfaces/msg/ObstacleMap.msg)) published in the `obstacle_map/local` topic, instead of the YOLO bounding boxes, to navigate to that pair.
 
 The way this is going to be done is the following:
-1. You need to subscribe to the `obstacle_map/local` topic, and each time you get a new local map, identify the pair of buoys you want to go through (***hint:** just pick the closest ones of red and green color*)
+1. You need to subscribe to the `obstacle_map/local` topic, and each time you get a new local map, identify the pair of buoys you want to go through (***hint:** just pick the closest ones of red and green color that are in front of the robot*)
 2. Now you have the positions of the buoys in the robot's frame, you want to navigate through them, so just aim for the midpoint
 3. For the control loop, in the previous part you used a PID controller that just had the error be distance of the bounding box from the center of the image, but now you have target coordinate's in the robot's frame, in 2D space (ignore the z component). You are still going to use a PID controller (or many?), but in a different way this time.
 
@@ -39,10 +43,11 @@ TODO
 
 Here's a couple of things you need to think through before you start coding:
 * **Take it one step at a time:** buoy picking, waypoint computation, error computation, PID controller setup & fine-tuning.
-* Which fields are you going to use to get the detected buoys positions? check the message description above
+* Which fields are you going to use to get the detected buoys positions? check the message description above, and the respective ROS2 message types and descriptions, because ROS2 messages usually have a lot of nesting of various message types.
 * This time your goal is to reach a certain position with the robot, but that position is in the robot's frame. That actually makes things quite easy for you, because when your robot is to the left of the buoy, the buoy is to the right of the robot, and you want to go right, so there is a direct correlation of the x component of the buoy and the x velocity you want to have. Same for y. How are you going to make a PID controller that takes into account those errors to go where you want it (watch out for the signs, think of what the PID controller will do when x/y is positive/negative)?
 * Does the robot angle play a role in this task? You can get creative, think about the trajectory the robot to take in the case where: a) you don't set an angle error to the PID, b) you set the target angle to be dynamically set to the direction from the robot to the midpoint, or c) you set the target angle to be the robot facing perpendicular to the buoy pair (forwards) when it reaches it. Or you can do something different.
 * What should you do when you only see one of the buoys? The controller will definitely not be as accurate as when you see both of them, but maybe you can make some assumptions about the buoys' relative position to keep the robot moving in the correct direction (and recover, if it's gone too far right or left).
+* **Parametrize**: that's a good ROS coding practice, and really useful when making competition-ready code, because you can easily tune the code without changing hardcoded values in different places. You can see how to use parameters in the `init` function of the skeleton code.
 
 You don't have to worry about termination conditions for now, just get the control loop working first (you can just make the controller do nothing, or send a stop command, when it doesn't see any of the two buoys).
 
