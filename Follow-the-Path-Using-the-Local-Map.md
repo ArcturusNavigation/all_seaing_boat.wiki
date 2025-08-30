@@ -53,7 +53,7 @@ You don't have to worry about termination conditions for now, just get the contr
 
 The end result should look like this:
 
-TODO: add a video of the end result in RViz after coding the solution
+[Screencast from 08-30-2025 07:49:54 PM.webm](https://github.com/user-attachments/assets/1692bd29-14c1-442b-8813-8c79cf98e259)
 
 ### Debugging tips:
 * Use [RViz markers](http://wiki.ros.org/rviz/DisplayTypes/Marker) to your advantage. They can represent arbitrary points (or even directions, if it's an arrow marker) in space, so when the controller seems to not be working properly, verify that you are setting the correct target and picking the correct buoys. Whenever you are setting a single marker (or have a predefined set of markers for certain points that dynamically change, like a waypoint for example) you can use a [Marker](https://docs.ros2.org/galactic/api/visualization_msgs/msg/Marker.html) message, otherwise (when you have an arbitrary number of markers) use a [MarkerArray](https://docs.ros2.org/galactic/api/visualization_msgs/msg/MarkerArray.html). In the latter case, pay attention to setting a different id to each marker, and to clearing all the markers before sending new ones (by setting a `DELETALL` action to the first marker of the message, or sending a separate marker array with a single marker with that action before the new array of markers, or you can set a lifetime to the markers which might be preferrable). TODO: Add an example marker/marker array publishing code to not have to debug markers.
