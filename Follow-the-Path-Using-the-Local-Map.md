@@ -37,7 +37,9 @@ The way this is going to be done is the following:
 3. For the control loop, in the previous part you used a PID controller that just had the error be distance of the bounding box from the center of the image, but now you have target coordinate's in the robot's frame, in 2D space (ignore the z component). You are still going to use a PID controller (or many?), but in a different way this time.
 
 ### Editing and running the code
-TODO
+The skeleton code for the action server is in `follow_path_local.py`, and you should fill out the parts that are needed to make the logic for the task node actually work.
+
+To run the code, use the same launch command as the previous lab, but because we are now using the task manager, you need to press `p` to switch to the next task (which is "follow the path"). Of course, you need to turn off teleop (press `Enter` to make the robot move autonomously).
 
 ### Steps to success
 

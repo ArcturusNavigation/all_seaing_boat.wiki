@@ -35,7 +35,7 @@ The end result should look like this:
 TODO: add a video of the end result in RViz after coding the solution
 
 ### Editing and running the code
-TODO
+To edit and run the code, you do the same as in the previous part. Only difference is you need to comment out the line with the local "follow the path" node in the task manager node and uncomment the one with the respective node that uses the global map.
 
 ### Steps to success
 
@@ -55,7 +55,7 @@ The end result should look like this:
 TODO: add a video of the end result in RViz after coding the solution
 
 ### Editing and running the code
-TODO
+Same as the previous parts.
 
 ### Steps to success
 * You know which buoy is left and which buoy is right from when you compute them. Given that information, and assuming that you have a function that tells you, given three points in order, whether they form a clockwise or a counterclockwise angle, how can you compute whether the robot has passed the selected buoy pair? That function is given in the skeleton code of the last section.
