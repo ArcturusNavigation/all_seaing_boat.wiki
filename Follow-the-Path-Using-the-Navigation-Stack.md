@@ -45,6 +45,10 @@ In the competition you don't have just a single pair of buoys, but instead need 
 
 When you don't see any more buoy pairs in front, don't do anything. When that's the case for more than 5 seconds, send a goal success response to the task server.
 
+The end result should look like this:
+
+[Screencast from 09-02-2025 12:54:14 PM.webm](https://github.com/user-attachments/assets/00df4830-1e7c-4bbd-8531-d8aaeded71d4)
+
 ### Editing and running the code
 Same as the previous parts.
 
