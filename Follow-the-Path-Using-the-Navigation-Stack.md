@@ -29,11 +29,6 @@ Now that you know how to use the `ObstacleMap` message and deal with buoys' posi
 
 For now, you don't have to worry about termination conditions and transitions between buoys, that'll be the next (and last) part of the lab.
 
-
-The end result should look like this:
-
-TODO: add a video of the end result in RViz after coding the solution
-
 ### Editing and running the code
 To edit and run the code, you do the same as in the previous part. Only difference is you need to comment out the line with the local "follow the path" node in the task manager node and uncomment the one with the respective node that uses the global map.
 
@@ -48,11 +43,7 @@ To edit and run the code, you do the same as in the previous part. Only differen
 ## Transitioning between pairs
 In the competition you don't have just a single pair of buoys, but instead need to go through a path with many pairs of green and red buoys. Therefore, although the idea is the same as in the previous sections, you need to detect when you've passed one pair of buoys and need to compute a new waypoint corresponding to the next pair (if it exists). You'll change the code you wrote in the previous section to handle that.
 
-When you don't see any more buoy pairs in front, send a stop command. When that's the case for more than 5 seconds, send a goal success response to the task server.
-
-The end result should look like this:
-
-TODO: add a video of the end result in RViz after coding the solution
+When you don't see any more buoy pairs in front, don't do anything. When that's the case for more than 5 seconds, send a goal success response to the task server.
 
 ### Editing and running the code
 Same as the previous parts.
