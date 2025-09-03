@@ -8,28 +8,28 @@ Let's try to understand what's happening behind the scenes here. But first, we n
 
 ## Background
 
-What is a ROS 2 node? From the ROS 2 documentation itself:
+What is a ROS node? From the ROS 2 documentation itself:
 
 >Each node in ROS should be responsible for a single, modular purpose, e.g. controlling the wheel motors or publishing the sensor data from a laser range-finder. Each node can send and receive data from other nodes via topics, services, actions, or parameters.
 >
 >A full robotic system is comprised of many nodes working in concert. In ROS 2, a single executable (C++ program, Python program, etc.) can contain one or more nodes.
 
-Practically, a ROS 2 node is a Python or C++ program that performs a specific task. 
+Practically, a ROS node is a Python or C++ program that performs a specific task. 
 
 ## Tasks
 ### 1 Running the simulation node
 
-Earlier, we started the simulation environment with `ros2 launch all_seaing_lab sim.launch.py`. In this lab, the simulation functionalities are encompassed in one ROS 2 node: `sim_engine.py`. We can start this node individually with the command (don't forget to source the workspace!):
+Earlier, we started the simulation environment with `ros2 launch all_seaing_lab sim.launch.py`. In this lab, the simulation functionalities are encompassed in one ROS node: `sim_engine.py`. We can start this node individually with the command (don't forget to source the workspace!):
 
 ```
-ros2 run all_seaing_lab sim_engine
+ros2 run all_seaing_lab sim_engine.py
 ```
 
 ### 2 Using the ROS 2 CLI tools
 
 A singular node doesn't do much by itself. A complete robotics system usually involves multiple nodes all communicating with each other. To faciliate the communication between nodes, ROS 2 nodes primarily use [topics](https://docs.ros.org/en/humble/Concepts/Basic/About-Topics.html): a bus for nodes to exchange messages. Nodes can publish messages to a topic, and nodes that subscribe to that topic will then receive the message.
 
-We can use ROS 2 command line interface(CLI) tools to view information about topics. From your terminal, run
+We can use ROS command line interface(CLI) tools to view information about topics. From your terminal, run
 
 ```
 ros2 topic list
@@ -38,7 +38,7 @@ to see active topics. If you have the sim_engine node running, quit out of the n
 
 You should notice the topics `/boat_pose, /cmd_vel, /world_map` disappeared when we ran ros2 topic list again.
 
-This is because the sim_engine node was actively using those topics. Specifically, it was _subscribing_ to `/cmd_vel` and _publishing_ data to `/boat_pose` and `/world_map`. You can use ROS 2 CLI tools to view more information about those topics. We list some common ones here:
+This is because the sim_engine node was actively using those topics. Specifically, it was _subscribing_ to `/cmd_vel` and _publishing_ data to `/boat_pose` and `/world_map`. You can use ROS CLI tools to view more information about those topics. We list some common ones here:
 
 * `ros2 topic echo <topic>`: Output messages from a topic
 * `ros2 topic info <topic>`: Print information about a topic
@@ -51,7 +51,7 @@ We can also use `ros2 topic pub` to publish a message to a topic. Let's try manu
 Start the simulation node with:
 
 ```
-ros2 run all_seaing_lab sim_engine
+ros2 run all_seaing_lab sim_engine.py
 ```
 
 Run this command to publish to the target velocity topic:
