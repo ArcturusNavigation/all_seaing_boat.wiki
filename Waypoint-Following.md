@@ -355,7 +355,7 @@ In another terminal, launch the waypoint following node:
 ros2 run all_seaing_lab waypoint_follower.py
 ```
 
-Pressing enter in the keyboard controller will enable autonomy mode and disable teleop commands. Use the "2D Goal Pose" button (located in the RViz ribbon) to set waypoints that your boat will follow!
+Pressing enter in the keyboard controller will enable autonomous mode and disable teleoperation commands. Use the "2D Goal Pose" button (located in the RViz ribbon) to set waypoints that your boat will follow!
 
 As you can see in the simulation, the waypoint following behavior is inconsistent. This is because the PID controllers haven’t been tuned yet. You can adjust their parameters using this ROS 2 CLI command:
 
