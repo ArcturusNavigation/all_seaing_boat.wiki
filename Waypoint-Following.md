@@ -1,6 +1,6 @@
 ## Background
 
-Now we want to move the boat around autonomously! The simplest form of autonomous boat movement is a waypoint following, where we tell the boat a desired position (waypoint) and the boat will automatically move to the position. 
+Now we want to move the boat around autonomously! The simplest form of autonomous boat movement is waypoint following, where we tell the boat a desired position (waypoint) and the boat will automatically move to the position. 
 In a robust navigation system, we would want to create [an action server](https://docs.ros.org/en/humble/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Actions/Understanding-ROS2-Actions.html) that handles the entire long-running process of waypoint following (starting the ship, moving towards the goal, reaching the goal). 
 
 For the purposes of this tutorial, we will instead create a waypoint following node that uses publishers and subscribers. The node will subscribe to the topics `goal_pose` and `boat_pose`, and publish the corresponding `cmd_vel` messages to drive the boat toward the goal.
@@ -13,6 +13,7 @@ The node we want to create has a couple of different functionalities, so we will
 
 To make editing files easier, open the `home/arcturus` folder in VS Code. From VS Code, in the `dev_ws/src/all_seaing_boat/all_seaing_lab/all_seaing_lab` directory, create a new file named `waypoint_follower.py`. In the file, copy and paste the following code:
 ```python
+#!/usr/bin/env python3
 import rclpy
 from rclpy.node import Node
 
@@ -50,13 +51,16 @@ Refer to the ROS tutorial page [here](https://docs.ros.org/en/humble/Tutorials/B
 ```
 These lines tell ROS 2 that the nodes in this package requires the libraries `rclpy` and `geometry_msgs`, which our publisher node imports from. 
 
-In the same directory, open `setup.py`. In the `console_scripts` array, add the entry point to the waypoint follower node:
-```
-'console_scripts': [
-    'sim_engine = all_seaing_lab.sim_engine:main',
-    'teleop_controller = all_seaing_lab.teleop_controller:main',
-    'waypoint_follower = all_seaing_lab.waypoint_follower:main'
-],
+In most ROS systems, CMake is used to handle builds. In the same directory, open `CMakeLists.txt`. In the `install(PROGRAMS` function, add the file name of the waypoint follower node executable:
+```cmake
+install(PROGRAMS
+    ${PROJECT_NAME}/buoy_course.py
+    ${PROJECT_NAME}/pid_controller.py
+    ${PROJECT_NAME}/sim_engine.py
+    ${PROJECT_NAME}/teleop_controller.py
+    ${PROJECT_NAME}/waypoint_follower.py
+    DESTINATION lib/${PROJECT_NAME}
+)
 ```
 
 We're now ready to build the workspace and run the node. Inside the docker terminal, run the commands to build the workspace:
@@ -68,7 +72,7 @@ In NoVNC, you can now run the publisher node with
 ```
 cd ~/arcturus/dev_ws
 source install/setup.bash
-ros2 run all_seaing_lab waypoint_follower
+ros2 run all_seaing_lab waypoint_follower.py
 ```
 
 ### 2 Subscribing to topics
@@ -208,6 +212,7 @@ After implementing the changes, your `waypoint_follower.py` should look somethin
 <summary>waypoint_follower.py</summary>
 
 ```python
+#!/usr/bin/env python3
 import rclpy
 from rclpy.node import Node
 
@@ -340,7 +345,7 @@ ros2 launch all_seaing_lab sim.launch.py
 
 In another terminal, launch the waypoint following node:
 ```bash
-ros2 run all_seaing_lab waypoint_follower
+ros2 run all_seaing_lab waypoint_follower.py
 ```
 
 Pressing enter in the keyboard controller will enable autonomy mode and disable teleop commands. Use the "2D Goal Pose" button (located in the RViz ribbon) to set waypoints that your boat will follow!
@@ -358,12 +363,12 @@ We can make running the waypoint follower easier by adding it as a node that sta
 ```python
 teleop_controller_node = Node(
     package="all_seaing_lab",
-    executable="teleop_controller"
+    executable="teleop_controller.py"
 )
 
 waypoint_follower_node = Node(
     package="all_seaing_lab",
-    executable="waypoint_follower"
+    executable="waypoint_follower.py"
 )
 ```
 
