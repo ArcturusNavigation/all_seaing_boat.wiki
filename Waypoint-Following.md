@@ -63,6 +63,13 @@ install(PROGRAMS
 )
 ```
 
+Lastly, since the python files are executed via symbolic links, we need to ensure the source python files have the correct permissions to be ran as executables.
+
+```bash
+cd ~/arcturus/dev_ws
+chmod +x src/all_seaing_boat/all_seaing_lab/all_seaing_lab/waypoint_follower.py
+```
+
 We're now ready to build the workspace and run the node. Inside the docker terminal, run the commands to build the workspace:
 ```
 cd ~/arcturus/dev_ws
