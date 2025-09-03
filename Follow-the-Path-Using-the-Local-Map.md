@@ -25,7 +25,69 @@ That is being done by `bbox_project_pcloud`, which subscribes to the image topic
 
 ## Action Servers
 
-TODO
+The simplest way of implementing a task node is to use the publisher/subscriber node model, as you did in the previous lab. However, that gives us no way to start and stop the task execution as needed, or have any feedback (except from possibly a dedicated topic) on the progress of the task.
+
+Therefore, we are instead making nodes host respective **action servers**, which can accept a certain goal and give feedback on its execution, while it can be aborted as needed. We are then using a **task manager** node to request the specific task actions in sequence and track their execution.
+
+To host a task action server, we need to add the following code to `__init__`:
+
+```python
+self._action_server = ActionServer(
+    self,
+    Task,
+    "follow_buoy_path",
+    execute_callback=self.execute_callback,
+    cancel_callback=self.default_cancel_callback,
+)
+```
+
+and then implement the following functions:
+
+```python
+def execute_callback(self, goal_handle):
+  self.start_process("Follow buoy path started!")
+
+  # SETUP CODE
+
+  while not self.result:
+    # Check if we should abort/cancel if a new goal arrived
+    if self.should_abort():
+        self.end_process("New request received. Aborting path following.")
+        goal_handle.abort()
+        return Task.Result()
+
+    if goal_handle.is_cancel_requested:
+        self.end_process("Cancel requested. Aborting path following.")
+        goal_handle.canceled()
+        return Task.Result()
+    
+    # CONTROL LOOP CODE
+
+    time.sleep(self.timer_period)
+  
+  self.end_process("Follow buoy path completed!")
+  goal_handle.succeed()
+  return Task.Result(success=True)
+```
+
+```python
+def default_cancel_callback(self, cancel_request):
+  """Canceling has no extra functionalities by default"""
+  return CancelResponse.ACCEPT
+```
+
+To make our lives easier, we are going to make the task nodes inherit from the [`ActionServerBase`](https://github.com/ArcturusNavigation/all_seaing_vehicle/blob/main/all_seaing_common/all_seaing_common/action_server_base.py) class. This class has the `start_process`, `end_process`, and `default_cancel_callback` functions implemented, as well as `should_abort` and , so you can focus on just implementing the control loop of the action server. It also provides a `get_robot_pose` function that returns a tuple with the x and y position and the heading of the robot (in this order).
+
+The task manager node ([`run_tasks`](https://github.com/ArcturusNavigation/all_seaing_vehicle/blob/main/all_seaing_autonomy/all_seaing_autonomy/roboboat/run_tasks.py)) currently runs each task in sequence, using the following piece of code that's in `__init__`:
+
+```python
+self.task_list = [
+  ActionClient(self, Task, "task_init"), # runs before all the tasks
+  ActionClient(self, Task, "follow_buoy_path"),
+]
+```
+
+In order to switch between tasks (start the first task or go to the next task), press `p`.
 
 ## Going through a pair of buoys using the local map
 
