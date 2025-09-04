@@ -96,7 +96,7 @@ So, the goal of this task is the same as part 1 of the lab, but you are going to
 The way this is going to be done is the following:
 1. You need to subscribe to the `obstacle_map/local` topic, and each time you get a new local map, identify the pair of buoys you want to go through (***hint:** just pick the closest ones of red and green color that are in front of the robot*)
 2. Now you have the positions of the buoys in the robot's frame, you want to navigate through them, so just aim for the midpoint
-3. For the control loop, in the previous part you used a PID controller that just had the error be distance of the bounding box from the center of the image, but now you have target coordinate's in the robot's frame, in 2D space (ignore the z component). You are still going to use a PID controller (or many?), but in a different way this time.
+3. For the control loop, you are going to implement a PID controller, like you did in the waypoint following part of the previous lab. However, you now have target coordinates in the robot's frame, in 2D space (ignore the z component). You are still going to use a PID controller (or many?), but in a slightly different way this time. You should publish the output velocity as a [`ControlOption`](https://github.com/ArcturusNavigation/all_seaing_vehicle/blob/main/all_seaing_interfaces/msg/ControlOption.msg) message to the `control_options` topic (fill out the `twist` field, of type [`Twist`](https://docs.ros.org/en/noetic/api/geometry_msgs/html/msg/Twist.html), with the desired velocity, and set `priority` to 1).
 
 ### Editing and running the code
 The skeleton code for the action server is in `follow_path_local.py`, and you should fill out the parts that are needed to make the logic for the task node actually work.

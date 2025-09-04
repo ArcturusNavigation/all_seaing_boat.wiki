@@ -25,7 +25,38 @@ Now that you know how to use the `ObstacleMap` message and deal with buoys' posi
 1. You will subscribe to the `obstacle_map/global` topic, which is the same type as `obstacle_map/local` ([`ObstacleMap`](https://github.com/ArcturusNavigation/all_seaing_vehicle/blob/main/all_seaing_interfaces/msg/ObstacleMap.msg)), but it now has the fields related to the buoys' position in the global frame populated as well. So, now, instead of using the local frame coordinates, you are using global ones.
 2. In order to pick the buoys and navigate to them, you also need to know the robot's position. You can do that using the provided `self.get_robot_pose()` function of the base action server class (which your node inherits from), and it will give you an **(x,y,heading)** tuple with the robot's position and orientation in the global frame. 
 3. Now that you have the robot's and detected buoys' positions, how are you going to pick the buoys you want to go through? You need to make some assumptions (***hint:** in front of the robot, closest to it, right green, left red*)
-4. Using the picked buoys' positions, you can easily compute the waypoint position like you did in the last part (just x,y position, no need to compute the orientation here). Then, you have all the information you need to send to the A* planner node, so you just make a `follow_path` service request (of action type [`FollowPath`](https://github.com/ArcturusNavigation/all_seaing_vehicle/blob/main/all_seaing_interfaces/action/FollowPath.action)) using that information and setting the parameters appropriately. TODO: Add an example A* service request code to not have to debug that
+4. Using the picked buoys' positions, you can easily compute the waypoint position like you did in the last part (just x,y position, no need to compute the orientation here). Then, you have all the information you need to send to the A* planner node, so you just make a `follow_path` service request (of action type [`FollowPath`](https://github.com/ArcturusNavigation/all_seaing_vehicle/blob/main/all_seaing_interfaces/action/FollowPath.action)) using that information and setting the parameters appropriately.
+
+In order to make a `follow_path` request, you should use the following code, filling out the required fields appropriately:
+
+```python
+self.follow_path_client = ActionClient(self, FollowPath, "follow_path")
+```
+
+in init, and 
+
+```python
+self.follow_path_client.wait_for_server()
+goal_msg = FollowPath.Goal()
+goal_msg.planner = "astar"
+goal_msg.x = # x coordinate of goal point
+goal_msg.y = # y
+goal_msg.theta = # theta
+goal_msg.xy_threshold = # x & y offset from goal to be considered reached (for controller)
+goal_msg.theta_threshold = # acceptable theta offset from goal (controller)
+goal_msg.goal_tol = # acceptable x & y offset for planner
+goal_msg.obstacle_tol = # minimum grid cell value in map to be considered occupied
+goal_msg.choose_every = # number of points to skip to downsample path
+goal_msg.is_stationary = # whether we want to stationkeep at the last waypoint
+self.follow_path_client.wait_for_server()
+self.send_goal_future = self.follow_path_client.send_goal_async(
+    goal_msg
+)
+```
+
+in the control loop.
+
+The code you are given includes the `send_waypoint_to_server` function as a helper function that takes in a waypoint (tuple with the x and y coordinates) and makes the required `follow_path` request.
 
 For now, you don't have to worry about termination conditions and transitions between buoys, that'll be the next (and last) part of the lab.
 
