@@ -18,7 +18,7 @@ git clone --recurse-submodules git@github.com:ArcturusNavigation/onboarding_lab_
 Finally, pull the docker image:
 
 ```
-cd arcturus_docker
+cd onboarding_lab_docker
 docker compose pull
 ```
 
