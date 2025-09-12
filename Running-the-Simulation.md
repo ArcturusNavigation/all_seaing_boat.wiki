@@ -87,6 +87,11 @@ ros2 launch all_seaing_lab sim.launch.py
 
 On top the top left corner of your current window, you should be able to see a small popup window. That's the joystick window. By focusing on the window (click on it), you can maneuver the boat (represented by a red arrow) inside Rviz via the keys QWE (turn left, forward, turn right).
 
+To exit the simulation, click on the x on the Rviz window and press ctrl-C in your terminal.
+
+<img width="896" height="500" alt="Screenshot 2025-09-12 at 2 27 07 PM" src="https://github.com/user-attachments/assets/3e80bee6-a6cd-4558-8b5d-6477f2cb1403" />
+
+
 
 ***
 Reference material: [Configuring environment](https://docs.ros.org/en/humble/Tutorials/Beginner-CLI-Tools/Configuring-ROS2-Environment.html), [Using ros2](https://docs.ros.org/en/humble/Tutorials/Beginner-CLI-Tools/Introducing-Turtlesim/Introducing-Turtlesim.html)
