@@ -73,6 +73,6 @@ You should be seeing the boat (represented by a red arrow) spinning around in a 
 ***
 
 Reference pages: [ROS 2 CLI tools](https://docs.ros.org/en/humble/Tutorials/Beginner-CLI-Tools.html#)
-| Back: [Running the simulation environment](Running-the-Simulation) | Top: [[Home]] | Next: [[Waypoint Following]] |
+| Back: [Running the Simulation Environment](Running-the-Simulation) | Top: [[Home]] | Next: [[Waypoint Following]] |
 | :----------------------------------------------------------------------- | :-------------------: | -----------------------------------: |
 
