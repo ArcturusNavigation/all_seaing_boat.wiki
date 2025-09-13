@@ -1,3 +1,6 @@
+| Top: [[Home]] |
+| --------------------- |
+
 If you haven't already, visit the [[Getting Started]] page to set up your workspace first.
 
 ## Tasks
@@ -95,4 +98,8 @@ To exit the simulation, click on the x on the Rviz window and press ctrl-C in yo
 
 ***
 Reference material: [Configuring environment](https://docs.ros.org/en/humble/Tutorials/Beginner-CLI-Tools/Configuring-ROS2-Environment.html), [Using ros2](https://docs.ros.org/en/humble/Tutorials/Beginner-CLI-Tools/Introducing-Turtlesim/Introducing-Turtlesim.html)
+
+| Back: [[Getting Started]] | Top: [[Home]] | Next: [[Moving the boat]] |
+| :----------------------------------------------------------------------- | :-------------------: | -----------------------------------: |
+
 
