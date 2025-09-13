@@ -1,3 +1,7 @@
+| Top: [[Home]] |
+| --------------------- |
+
+
 ## Follow the Path
 
 Objective: Create an autonomous program that navigates a predefined path while staying inside the boundaries indicated by buoys.
@@ -35,3 +39,6 @@ https://github.com/user-attachments/assets/358b45c3-cfc6-487f-a946-8a7466dd981f
 
 
 For reference, there is a completed version of this lab in the branch `/lab0_solution` of this github repository.
+
+| Back: [[Waypoint Following]] | Top: [[Home]] | Next: [[Home]] |
+| :----------------------------------------------------------------------- | :-------------------: | -----------------------------------: |
