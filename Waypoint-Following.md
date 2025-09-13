@@ -408,6 +408,24 @@ ros2 launch all_seaing_lab sim.launch.py
 
 the waypoint following node will automatically launch as well.
 
+### 5 Committing your changes to Github
+
+In a terminal, navigate to the all_seaing_boat directory.
+
+```bash
+cd <parent_directory>/all_seaing_boat
+```
+
+Run the command `git status` to view your current changes. You should see changes relating to waypoint_follower.py, package.xml, and CMakeLists.txt. We will now save these changes in git using the add-commit-push workflow:
+
+```bash
+git add -A
+git commit -m "Added waypoint follower capabilities"
+git push
+```
+
+
+
 ***
 
 Reference pages: [Writing a simple publisher and subscriber](https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Writing-A-Simple-Py-Publisher-And-Subscriber.html), [Parameters](https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Using-Parameters-In-A-Class-Python.html)
