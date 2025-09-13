@@ -1,3 +1,6 @@
+| Top: [[Home]] |
+| --------------------- |
+
 ## Background
 
 Now we want to move the boat around autonomously! The simplest form of autonomous boat movement is waypoint following, where we tell the boat a desired position (waypoint) and the boat will automatically move to the position. 
@@ -430,6 +433,8 @@ git push
 
 Reference pages: [Writing a simple publisher and subscriber](https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Writing-A-Simple-Py-Publisher-And-Subscriber.html), [Parameters](https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Using-Parameters-In-A-Class-Python.html)
 
+| Back: [[Moving the boat]] | Top: [[Home]] | Next: [[Navigating the Buoys]] |
+| :----------------------------------------------------------------------- | :-------------------: | -----------------------------------: |
 
 
 
