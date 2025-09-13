@@ -214,6 +214,8 @@ def timer_callback(self):
     self.cmd_vel_publisher.publish(target_vel)
     self.get_logger().info(f"Publishing: {target_vel}")
 ```
+Make sure to delete the `self.get_logger().info(f"Publishing: {target_vel}")` line in the `__init__` function.
+
 After implementing the changes, your `waypoint_follower.py` should look something like this:
 <details>
 <summary>waypoint_follower.py</summary>
