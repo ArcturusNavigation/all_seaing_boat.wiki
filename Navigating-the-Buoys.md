@@ -20,7 +20,7 @@ The RViz panel that pops up should now include red and green buoys, marking the 
 
 ### 2 Completing the Task
 
-Now its your turn! Create a new ROS 2 node that can navigate the course autonomously using the waypoint finder you coded up in the last tutorial. Remember to git add, commit, and push as you work! If you're not sure of how to start, here is an outline that can guide you through this lab:
+Now its your turn! Create a new ROS 2 node that can navigate the course autonomously using the waypoint finder you coded up in the last tutorial. If you're not sure of how to start, here is an outline that can guide you through this lab:
 
 <details>
   <summary>Outline</summary>
