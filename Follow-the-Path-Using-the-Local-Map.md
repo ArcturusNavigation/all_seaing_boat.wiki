@@ -1,5 +1,7 @@
 Now that you learned how to use the YOLO detections and a PID controller to pass through pairs of buoys, let's see how we can make that more robust by using our perception & navigation stack as a whole. This will serve as the foundation for when you are working on competition tasks during the year, where we want to get the most out of our system's capabilities to achieve maximum performance.
 
+To complete this lab, you should switch to the `lab1` branch.
+
 ## Local Map
 
 <p align="center"><img style="margin:auto" width="50%" src="media/local_map.png" /></p>
@@ -75,6 +77,8 @@ def default_cancel_callback(self, cancel_request):
   """Canceling has no extra functionalities by default"""
   return CancelResponse.ACCEPT
 ```
+
+You should set `self.result` to `False` before the while loop, and then set it to `True` when you want the while loop to stop.
 
 To make our lives easier, we are going to make the task nodes inherit from the [`ActionServerBase`](https://github.com/ArcturusNavigation/all_seaing_vehicle/blob/main/all_seaing_common/all_seaing_common/action_server_base.py) class. This class has the `start_process`, `end_process`, and `default_cancel_callback` functions implemented, as well as `should_abort` and , so you can focus on just implementing the control loop of the action server. It also provides a `get_robot_pose` function that returns a tuple with the x and y position and the heading of the robot (in this order).
 
